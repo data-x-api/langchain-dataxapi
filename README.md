@@ -157,7 +157,7 @@ The endpoint tools in `langchain_dataxapi/endpoint_tools.py` are written by `scr
 
 `langchain-dataxapi` 让 LangChain、LangGraph 智能体直接取抖音、小红书、微信公众号、视频号、微信搜一搜、微博、B 站、知乎、快手、巨量算数，以及 TikTok、YouTube、X、Reddit 的公开数据。
 
-- 一个 Key 调250 多个接口：12 个常用接口各有现成工具，另有免费的“找接口”（`dataxapi_find`）和“调用任意接口”（`dataxapi_call`）。
+- 一个 Key 调 250 多个接口：12 个常用接口各有现成工具，另有免费的“找接口”（`dataxapi_find`）和“调用任意接口”（`dataxapi_call`）。
 - 不用登录你自己的平台账号，不要 Cookie、不扫码。
 - 按次计费，出错不收费；每个工具的说明写了价格，每次返回都带这次花了多少（`billing.amount`，美元）。
 - 免费试用最多 333 次，不用绑卡；最低充 $10，余额不过期。
