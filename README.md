@@ -2,7 +2,7 @@
 
 LangChain tools for [DataXAPI](https://dataxapi.com/?ref=langchain): public data from Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, WeChat Channels, WeChat Search, Weibo, Bilibili, Zhihu and Kuaishou, plus Douyin's trend index, TikTok, YouTube, X and Reddit, for LangChain and LangGraph agents.
 
-- **One key, 237 endpoints.** Twelve ready tools for the endpoints DataXAPI's customers call most, plus `dataxapi_find` (free) and `dataxapi_call`, which reach every endpoint.
+- **One key, over 250 endpoints.** Twelve ready tools for the endpoints DataXAPI's customers call most, plus `dataxapi_find` (free) and `dataxapi_call`, which reach every endpoint.
 - **No sign-in to your own platform account**, no cookies, no QR login.
 - **Pay per call; errors are not charged.** Each tool's description states its price, and every answer says what that call cost (`billing.amount`, US dollars).
 - **Free trial: up to 333 calls, no card.** Top up from $10; the balance does not expire.
@@ -157,7 +157,7 @@ The endpoint tools in `langchain_dataxapi/endpoint_tools.py` are written by `scr
 
 `langchain-dataxapi` 让 LangChain、LangGraph 智能体直接取抖音、小红书、微信公众号、视频号、微信搜一搜、微博、B 站、知乎、快手、巨量算数，以及 TikTok、YouTube、X、Reddit 的公开数据。
 
-- 一个 Key 调全部 237 个接口：12 个常用接口各有现成工具，另有免费的“找接口”（`dataxapi_find`）和“调用任意接口”（`dataxapi_call`）。
+- 一个 Key 调250 多个接口：12 个常用接口各有现成工具，另有免费的“找接口”（`dataxapi_find`）和“调用任意接口”（`dataxapi_call`）。
 - 不用登录你自己的平台账号，不要 Cookie、不扫码。
 - 按次计费，出错不收费；每个工具的说明写了价格，每次返回都带这次花了多少（`billing.amount`，美元）。
 - 免费试用最多 333 次，不用绑卡；最低充 $10，余额不过期。
