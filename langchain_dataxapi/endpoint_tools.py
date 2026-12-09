@@ -1,6 +1,6 @@
 """One LangChain tool per DataXAPI endpoint most used by DataXAPI's customers.
 
-Written by scripts/generate_tools.py from catalog f063a443a14d701d, price book 73. Do not edit by hand:
+Written by scripts/generate_tools.py from catalog 8de67855f8801344, price book 77. Do not edit by hand:
 run the script again.
 """
 
@@ -98,7 +98,7 @@ class DataXAPIWeChatOfficialAccountArticlesInput(BaseModel):
     """Arguments of dataxapi_wechat_mp_accounts_articles_list."""
 
     id: str = Field(
-        description="The account's original ID, mostly starting with gh_ but not always, not the account's name; knowing only the name, find it with wechat.accounts.search and take id. Example: \"gh_13c97ab93ce8\"."
+        description="The account's original ID, mostly starting with gh_ but not always. The account's name in Chinese works too: we look up its ID with wechat.accounts.search first, charged as one more call. Example: \"gh_13c97ab93ce8\"."
     )
     tab: Literal["articles", "videos", "images"] | None = Field(
         default=None,
