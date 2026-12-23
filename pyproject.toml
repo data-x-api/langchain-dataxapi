@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "langchain-dataxapi"
-version = "0.1.0"
+version = "0.1.1"
 description = "DataXAPI 让 LangChain 和 LangGraph 查询商品价格、搜索结果、应用评价、招聘信息和社媒内容。LangChain tools for product search, reviews, jobs and social data with DataXAPI."
 readme = "README.md"
 license = "MIT"
