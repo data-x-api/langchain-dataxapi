@@ -206,15 +206,15 @@ from langchain_dataxapi.tools import DataXAPIEndpointTool
     return head + body + tail
 
 
-def table(chosen: list[tuple[dict, str]], lang: str) -> str:
+def table(chosen: list[tuple[dict, str]], lang: str, *, readme: bool = False) -> str:
     if lang == "zh":
         rows = ["| 工具 | 类名 | 拿到什么 | 价格 |", "|---|---|---|---|"]
         rows.append("| `dataxapi_find` | `DataXAPIFind` | 用一句话描述要的数据，列出能用的接口、价格和参数 | 免费 |")
-        rows.append("| `dataxapi_call` | `DataXAPICall` | 用接口编号加参数调用全部接口里的任何一个 | 按该接口的价格 |")
+        rows.append("| `dataxapi_call` | `DataXAPICall` | 用接口编号加参数调用同步接口 | 按该接口的价格 |")
         for cap, cls in chosen:
             rows.append(
                 f"| `{tool_name(cap['id'])}` | `{cls}` | {cap['name']['zh']} | "
-                f"{price_zh(cap['pricing'])}，{charge_zh(cap['pricing'])} |"
+                f"{price_zh(cap['pricing']).replace(' 一次', ' 起 / 次').replace('，一次最多', ' 起，一次最多')} |"
             )
         return "\n".join(rows)
     rows = ["| Tool | Class | What it returns | Price |", "|---|---|---|---|"]
@@ -222,10 +222,12 @@ def table(chosen: list[tuple[dict, str]], lang: str) -> str:
         "| `dataxapi_find` | `DataXAPIFind` | Endpoints for a need described in plain words, "
         "with price and parameters | free |"
     )
-    rows.append("| `dataxapi_call` | `DataXAPICall` | Any DataXAPI endpoint by its ID | that endpoint's price |")
+    scope = "A synchronous endpoint by ID" if readme else "Any DataXAPI endpoint by its ID"
+    rows.append(f"| `dataxapi_call` | `DataXAPICall` | {scope} | that endpoint's price |")
+    prefix = "from " if readme else ""
     for cap, cls in chosen:
         summary = english(cap["summary"]["en"]).split(". ")[0].rstrip(".")
-        rows.append(f"| `{tool_name(cap['id'])}` | `{cls}` | {summary} | {price_en(cap['pricing'])} |")
+        rows.append(f"| `{tool_name(cap['id'])}` | `{cls}` | {summary} | {prefix}{price_en(cap['pricing'])} |")
     return "\n".join(rows)
 
 
@@ -253,7 +255,7 @@ def main() -> None:
     target = ROOT / "langchain_dataxapi" / "endpoint_tools.py"
     target.write_text(module_source(chosen, data["params"], data["revision"], data["prices"]["version"]))
     subprocess.run(["ruff", "format", str(target)], check=False, capture_output=True)
-    replace_between(ROOT / "README.md", "<!-- tools:start -->", "<!-- tools:end -->", table(chosen, "en"))
+    replace_between(ROOT / "README.md", "<!-- tools:start -->", "<!-- tools:end -->", table(chosen, "en", readme=True))
     replace_between(ROOT / "README.md", "<!-- tools-zh:start -->", "<!-- tools-zh:end -->", table(chosen, "zh"))
     replace_between(ROOT / "docs" / "dataxapi.mdx", "{/* tools:start */}", "{/* tools:end */}", table(chosen, "en"))
     print(f"{len(chosen)} endpoint tools from catalog {data['revision']}, price book {data['prices']['version']}")

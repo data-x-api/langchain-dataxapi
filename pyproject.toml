@@ -5,13 +5,13 @@ build-backend = "hatchling.build"
 [project]
 name = "langchain-dataxapi"
 version = "0.1.0"
-description = "LangChain tools for DataXAPI: public data from Douyin, Xiaohongshu (RedNote), WeChat, Weibo, Bilibili, Zhihu, Kuaishou, TikTok, YouTube, X and Reddit for agents."
+description = "DataXAPI 让 LangChain 和 LangGraph 查询商品价格、搜索结果、应用评价、招聘信息和社媒内容。LangChain tools for product search, reviews, jobs and social data with DataXAPI."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10,<4.0"
 authors = [{ name = "DataXAPI", email = "support@dataxapi.com" }]
-keywords = ["langchain", "langgraph", "tools", "toolkit", "agents", "social media", "douyin", "xiaohongshu", "rednote", "wechat", "weibo", "bilibili", "tiktok", "youtube"]
+keywords = ["langchain", "langgraph", "tools", "toolkit", "agents", "social media", "douyin", "xiaohongshu", "rednote", "wechat", "weibo", "bilibili", "tiktok", "youtube", "product search", "app reviews", "jobs"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "Intended Audience :: Developers",
