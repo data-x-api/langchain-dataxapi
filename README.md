@@ -1,8 +1,8 @@
 # langchain-dataxapi
 
-DataXAPI 让 LangChain 和 LangGraph 查询商品和价格、搜索结果、应用评价、招聘信息及社媒内容。单价见[实时接口目录](https://dataxapi.com/zh/apis/?ref=langchain)。用 DataXAPI Key 即可，无需登录目标平台。[中文说明](#中文说明)
+DataXAPI 让 LangChain 和 LangGraph 查询商品和价格、搜索结果、应用评价、招聘信息，也能搜小红书笔记和抖音视频、读公众号文章。单价见[实时接口目录](https://dataxapi.com/zh/apis/?ref=langchain)。用 DataXAPI Key 即可，无需登录目标平台。[中文说明](#中文说明)
 
-Use [DataXAPI](https://dataxapi.com/?ref=langchain) tools in LangChain and LangGraph to find products and prices, search the web, read app reviews and job listings, or collect posts and comments. Check the [live catalog and unit prices](https://dataxapi.com/apis/?ref=langchain) before making a paid call.
+Use [DataXAPI](https://dataxapi.com/?ref=langchain) tools in LangChain and LangGraph to find products and prices, search the web, read app reviews and job listings, or read Xiaohongshu notes, Douyin videos and WeChat Official Account articles. Check the [live catalog and unit prices](https://dataxapi.com/apis/?ref=langchain) before making a paid call.
 
 ## Installation
 
