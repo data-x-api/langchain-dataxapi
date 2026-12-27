@@ -1,6 +1,6 @@
 """One LangChain tool per DataXAPI endpoint most used by DataXAPI's customers.
 
-Written by scripts/generate_tools.py from catalog dd1c8ec3fa858ce7, price book 183. Do not edit by hand:
+Written by scripts/generate_tools.py from catalog 974cce55a7e1570e, price book 184. Do not edit by hand:
 run the script again.
 """
 
